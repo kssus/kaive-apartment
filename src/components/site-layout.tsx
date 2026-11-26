@@ -1,0 +1,106 @@
+import { Link } from "@tanstack/react-router";
+import { img, TEL } from "../lib/assets";
+
+const phoneClassName =
+  "font-['Bahnschrift',sans-serif] text-[24px] text-[#1f2021]";
+
+const nav = [
+  { to: "/about", label: "사업개요" },
+  { to: "/premium", label: "입지환경" },
+  { to: "/design", label: "단지설계" },
+  { to: "/community", label: "커뮤니티" },
+  { to: "/system", label: "시스템" },
+  { to: "/units", label: "평면안내" },
+  { to: "/brand", label: "브랜드" },
+  { to: "/location", label: "오시는길" },
+  { to: "/contact", label: "관심고객등록" },
+] as const;
+
+export function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-3">
+        <Link to="/" aria-label="카이브 유보라 홈">
+          <img
+            src={img("logo-b.png")}
+            alt="KAIVE UBORA 카이브 유보라"
+            className="h-8 w-auto"
+          />
+        </Link>
+        <nav
+          aria-label="주 메뉴"
+          className="flex flex-wrap items-center gap-5 text-sm"
+        >
+          {nav.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="text-muted-foreground hover:text-primary"
+              activeProps={{ className: "font-semibold text-primary" }}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <a
+            href={`tel:${TEL.replace(/-/g, "")}`}
+            className={`${phoneClassName} inline-flex items-center gap-1.5 font-semibold`}
+          >
+            <span className="text-[20px]">문의</span> {TEL}
+          </a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+export function SiteFooter() {
+  return (
+    <footer className="bg-primary text-primary-foreground">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-10 text-sm">
+        <div className="space-y-2 opacity-85">
+          <p className="font-semibold">
+            계양신도시 카이브 유보라 모델하우스
+          </p>
+          
+            <span className="font-['Bahnschrift',sans-serif]">분양문의{" "}{TEL}</span>
+          <p className="text-xs opacity-75">
+            본 홈페이지의 이미지 및 내용은 소비자의 이해를 돕기 위한 것으로
+            실제와 다를 수 있습니다.
+          </p>
+        </div>
+        <div className="flex items-center gap-6">
+          <img
+            src={img("footer-logo.png")}
+            alt="반도건설"
+            className="h-8 w-auto"
+          />
+          <img
+            src={img("footer-sikong.png")}
+            alt="시공사"
+            className="h-8 w-auto"
+          />
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export function PageHero({
+  eyebrow,
+  title,
+  desc,
+}: {
+  eyebrow: string;
+  title: string;
+  desc: string;
+}) {
+  return (
+    <section className="bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-6xl px-6 py-16">
+        <p className="text-xs tracking-[0.3em] text-gold">{eyebrow}</p>
+        <h1 className="mt-3 font-serif text-4xl font-bold">{title}</h1>
+        <p className="mt-4 max-w-xl opacity-80">{desc}</p>
+      </div>
+    </section>
+  );
+}
