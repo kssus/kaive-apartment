@@ -1,90 +1,157 @@
-import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+﻿import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { img } from "../lib/assets";
 import { units } from "../lib/site-data";
 import { PageHero } from "./site-layout";
-
-const unitPlanIntro = {
-  eyebrow: "UNIT PLAN",
-  title: "나의 취향을 담고 일상의 여유를 더하다",
-  desc: "라이프스타일에 맞춰 선택하는 카이브 유보라의 8가지 주거공간",
-};
+import "./unit-plan-section.css";
 
 export function UnitPlanSection({ standalone = false }: { standalone?: boolean }) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const selectedUnit = units[selectedIndex]!;
-  const UnitHeading = standalone ? "h2" : "h3";
+  const [unit, setUnit] = useState(units[0]!);
+  const section = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const zoomScroll = useRef<HTMLDivElement>(null);
+  const lens = useRef<HTMLSpanElement>(null);
+  const type = unit.id.toLowerCase();
+  const label = `${unit.id.slice(0, 2)}㎡${unit.id.slice(2)}`;
+  const planImage = img(unit.img);
+
+  useEffect(() => {
+    const targets = Array.from(section.current?.querySelectorAll<HTMLElement>("[data-reveal]") ?? []);
+
+    let frame: number | undefined;
+    function updateReveals() {
+      frame = undefined;
+      const trigger = window.innerHeight - 120;
+      for (const target of targets) {
+        if (target.hasAttribute("data-reveal-once") && target.classList.contains("is-visible")) continue;
+        const transform = getComputedStyle(target).transform;
+        const offset = transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+        target.classList.toggle("is-visible", target.getBoundingClientRect().top - offset <= trigger);
+      }
+    }
+
+    function scheduleReveals() {
+      frame ??= requestAnimationFrame(updateReveals);
+    }
+
+    targets.forEach((target) => target.classList.add("will-reveal"));
+    scheduleReveals();
+    window.addEventListener("scroll", scheduleReveals, { passive: true });
+    window.addEventListener("resize", scheduleReveals);
+    return () => {
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleReveals);
+      window.removeEventListener("resize", scheduleReveals);
+    };
+  }, [unit]);
+
+  function moveLens(event: PointerEvent<HTMLElement>) {
+    const magnifier = lens.current;
+    if (!magnifier || event.pointerType !== "mouse" || !matchMedia("(min-width: 769px) and (pointer: fine)").matches) return;
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - left;
+    const y = event.clientY - top;
+    magnifier.style.left = `${x}px`;
+    magnifier.style.top = `${y}px`;
+    magnifier.style.backgroundSize = `${width * 2}px ${height * 2}px`;
+    magnifier.style.backgroundPosition = `calc(50% + ${width - 2 * x}px) calc(50% + ${height - 2 * y}px)`;
+    magnifier.hidden = false;
+  }
+
+  function openZoom() {
+    dialog.current?.showModal();
+    const scroll = zoomScroll.current;
+    if (scroll) {
+      scroll.scrollLeft = (scroll.scrollWidth - scroll.clientWidth) / 2;
+      scroll.scrollTop = (scroll.scrollHeight - scroll.clientHeight) / 2;
+    }
+  }
 
   return (
     <>
-      {standalone && <PageHero {...unitPlanIntro} />}
-      <section className={`mx-auto max-w-6xl px-6 ${standalone ? "py-16" : "py-20"}`}>
-        {!standalone && (
-          <>
-            <p className="text-xs tracking-[0.3em] text-gold">{unitPlanIntro.eyebrow}</p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-primary">
-              {unitPlanIntro.title}
-            </h2>
-            <p className="mt-2 text-muted-foreground">{unitPlanIntro.desc}</p>
-          </>
-        )}
-        <div className={`flex flex-wrap gap-2${standalone ? "" : " mt-8"}`}>
-          {units.map((unit, index) => (
-            <button
-              key={unit.id}
-              type="button"
-              aria-pressed={index === selectedIndex}
-              onClick={() => setSelectedIndex(index)}
-              className={`rounded border px-4 py-2 text-sm ${index === selectedIndex ? "border-primary bg-primary text-primary-foreground" : "border-border"}`}
-            >
-              {unit.id.slice(0, 2)}㎡{unit.id.slice(2)}
-            </button>
-          ))}
-        </div>
-        <div className="mt-8 grid items-center gap-10 md:grid-cols-2">
-          <img
-            src={img(selectedUnit.img)}
-            alt={`${selectedUnit.id} 유니트 평면도`}
-            className="w-full bg-card"
-          />
-          <div>
-            <UnitHeading className="font-serif text-4xl font-bold text-primary">
-              {selectedUnit.id.slice(0, 2)}㎡{selectedUnit.id.slice(2)}
-            </UnitHeading>
-            <p className="mt-2 text-muted-foreground">
-              공간의 기준을 높이는 카이브 유보라
-            </p>
-            <dl className="mt-6 divide-y divide-border border-y border-border text-sm">
-              <div className="flex justify-between py-3">
-                <dt>전용면적</dt>
-                <dd>{selectedUnit.ex}㎡</dd>
-              </div>
-              <div className="flex justify-between py-3">
-                <dt>공급면적 AC3BL</dt>
-                <dd>{selectedUnit.s3}㎡</dd>
-              </div>
-              {selectedUnit.s4 && (
-                <div className="flex justify-between py-3">
-                  <dt>공급면적 AC4BL</dt>
-                  <dd>{selectedUnit.s4}㎡</dd>
-                </div>
-              )}
-              <div className="flex justify-between py-3">
-                <dt>총 세대수</dt>
-                <dd>{selectedUnit.n}세대</dd>
-              </div>
-            </dl>
-            {!standalone && (
-              <Link
-                to="/units"
-                className="mt-6 inline-block rounded bg-primary px-5 py-3 text-primary-foreground"
+      {standalone && <PageHero eyebrow="UNIT PLAN" title="개성과 첨단 라이프 스타일을 담다" desc="다양한 입주자 취향을 담은 8가지 어번 라이프 주거 공간 - 카이브 유보라 계양" />}
+      <div className="unit-plan-frame">
+        <section ref={section} className="unit-plan about_wrap" aria-label="주택형안내">
+          <div className="two_depth two_depth_supply" role="group" aria-label="주택형 선택" data-reveal="down">
+            {units.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                className={option === unit ? "active" : undefined}
+                aria-pressed={option === unit}
+                onClick={() => setUnit(option)}
               >
-                주택형 자세히 보기
-              </Link>
-            )}
+                {option.id.slice(0, 2)}㎡{option.id.slice(2)}
+              </button>
+            ))}
           </div>
-        </div>
-      </section>
+
+          <article key={unit.id} className="unit-tit" aria-label={`${label} 주택형`}>
+            <h2 data-reveal="up" data-reveal-once><span>{unit.id.slice(0, 2)}</span><small>㎡</small><span>{unit.id.slice(2)}</span></h2>
+            <div className={`unit-info unit_${type}_bg`}>
+              {unit.blocks.map((block) => {
+                const keymap = img(`unit/unit_${type}_keymap_${block.name.slice(0, 3).toLowerCase()}.png`);
+                return (
+                  <div key={block.name} role="group" aria-label={block.name} data-reveal="up" data-reveal-once>
+                    <div>
+                      <h3>{block.name}</h3>
+                      <p><strong>{block.households}</strong><span>세대</span></p>
+                    </div>
+                    <div>
+                      <a href={keymap} target="_blank" rel="noopener noreferrer" aria-label={`${block.name} 위치도 크게 보기, 새 창`}>
+                        <span className={`${block.name.toLowerCase()}_clr`}>{block.name}</span>
+                        <img src={keymap} alt={`${label} ${block.name} 위치도`} width="266" height="112" />
+                      </a>
+                      <dl aria-label={`${block.name} 면적 정보`}>
+                        <dt>전용면적</dt><dd>{unit.ex}<small>㎡</small></dd>
+                        <dt>주거공용면적</dt><dd>{block.common}<small>㎡</small></dd>
+                        <dt>공급면적</dt><dd>{block.supply}<small>㎡</small></dd>
+                        <dt>기타공용면적</dt><dd>{block.other}<small>㎡</small></dd>
+                        <dt>계약면적</dt><dd>{block.contract}<small>㎡</small></dd>
+                      </dl>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <figure
+              className="magnify-wrapper"
+              data-reveal="left"
+              onPointerMove={moveLens}
+              onPointerLeave={() => { if (lens.current) lens.current.hidden = true; }}
+            >
+              <img src={planImage} className="target" alt={`${label} 평면도`} width="1440" height={unit.imageHeight} />
+              <span ref={lens} className="magnifier" style={{ backgroundImage: `url("${planImage}")` }} hidden aria-hidden="true" />
+              <button className="image-zoom-button" type="button" onClick={openZoom} aria-label={`${label} 평면도 크게 보기`}>
+                <span className="image-zoom-button__icon" aria-hidden="true" />
+                크게 보기
+              </button>
+            </figure>
+
+            <div className="notice_note" data-reveal="up">
+              <div className="icon" aria-hidden="true">!</div>
+              <ul>
+                <li>상기 기재된 면적 및 세대수는 향후 인·허가 과정에서 일부 변경될 수 있습니다.</li>
+                <li>평면도는 고객의 이해를 돕기 위한 이미지입니다. 가구, 벽체, 바닥, 마감재의 재질과 색상 및 일부 옵션은 실제 시공 시 변경될 수 있으니 견본주택에서 확인하시기 바랍니다.</li>
+                <li>빨래건조대 일부 봉이 하향식 피난구의 문에 닿을 수 있으니 사용 시 유의하시기 바랍니다.</li>
+                <li>AC3BL과 AC4BL의 전용면적과 평면 구조는 동일합니다. 블록별 공급면적, 계약면적 및 대지지분은 청약·계약 전에 확인하시기 바랍니다.</li>
+              </ul>
+            </div>
+          </article>
+
+          <dialog ref={dialog} className="image-zoom-modal" aria-label={`${label} 평면도 확대`}>
+            <form method="dialog" className="image-zoom-modal__header">
+              <strong>주택형안내</strong>
+              <button type="submit" className="image-zoom-modal__close" aria-label="확대 이미지 닫기"><span /><span /></button>
+            </form>
+            <div className="image-zoom-modal__body">
+              <div ref={zoomScroll} className="image-zoom-modal__scroll">
+                <img src={planImage} alt={`${label} 평면도 확대 이미지`} width="1440" height={unit.imageHeight} />
+              </div>
+            </div>
+          </dialog>
+        </section>
+      </div>
     </>
   );
 }

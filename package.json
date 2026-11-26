@@ -1,28 +1,29 @@
 {
-    "name":  "kaive-apt",
-    "version":  "1.0.0",
-    "private":  true,
-    "type":  "module",
-    "scripts":  {
-                    "dev":  "vite",
-                    "build":  "tsc --noEmit \u0026\u0026 vite build",
-                    "preview":  "vite preview"
-                },
-    "dependencies":  {
-                         "@tanstack/react-router":  "1.170.42",
-                         "react":  "19.3.1",
-                         "react-dom":  "19.3.1"
-                     },
-    "devDependencies":  {
-                            "@tailwindcss/vite":  "4.3.5",
-                            "@types/react":  "19.3.1",
-                            "@types/react-dom":  "19.3.0",
-                            "@vitejs/plugin-react":  "5.2.0",
-                            "tailwindcss":  "4.3.5",
-                            "typescript":  "5.9.3",
-                            "vite":  "8.1.7"
-                        },
-    "overrides":  {
-                      "rolldown":  "1.2.1"
-                  }
+    "name": "kaive-apt",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "build": "tsc --noEmit && vite build",
+        "preview": "vite preview"
+    },
+    "dependencies": {
+        "@tanstack/react-router": "1.170.42",
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-router-dom": "^7.18.7"
+    },
+    "devDependencies": {
+        "@tailwindcss/vite": "4.3.5",
+        "@types/react": "19.3.1",
+        "@types/react-dom": "19.3.0",
+        "@vitejs/plugin-react": "5.2.0",
+        "tailwindcss": "4.3.5",
+        "typescript": "5.9.3",
+        "vite": "8.1.7"
+    },
+    "overrides": {
+        "rolldown": "1.2.1"
+    }
 }
