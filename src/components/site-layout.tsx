@@ -57,26 +57,32 @@ export function SiteFooter() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-6 py-10 text-sm">
-        <div className="space-y-2 opacity-85">
-          <p className="font-semibold">
-            계양신도시 카이브 유보라 모델하우스
-          </p>
-          
-            <span className="font-['Bahnschrift',sans-serif]">분양문의{" "}{TEL}</span>
-          <p className="text-xs opacity-75">
-            본 홈페이지의 이미지 및 내용은 소비자의 이해를 돕기 위한 것으로
-            실제와 다를 수 있습니다.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div className="space-y-2">
           <img
             src={img("footer-logo.png")}
-            alt="반도건설"
+            alt="BANDO 반도건설"
             className="h-8 w-auto"
           />
+          <div className="space-y-2 opacity-85">
+            <p className="font-semibold">
+              계양신도시 카이브 유보라 모델하우스
+            </p>
+            <p className="text-xs opacity-75">
+              본 홈페이지의 이미지 및 내용은 소비자의 이해를 돕기 위한 것으로
+              실제와 다를 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={`tel:${TEL.replaceAll("-", "")}`}
+            className="whitespace-nowrap font-['Bahnschrift',sans-serif] text-[24px]"
+          >
+            분양문의 {TEL}
+          </a>
           <img
             src={img("footer-sikong.png")}
-            alt="시공사"
+            alt="시행·시공 반도건설"
             className="h-8 w-auto"
           />
         </div>
