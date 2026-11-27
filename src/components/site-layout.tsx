@@ -12,7 +12,7 @@ const nav = [
   { to: "/system", label: "시스템" },
   { to: "/units", label: "평면안내" },
   { to: "/brand", label: "브랜드" },
-  { to: "/location", label: "오시는길" },
+  { to: "/location", label: "상업시설" },
   { to: "/contact", label: "관심고객등록" },
 ] as const;
 
