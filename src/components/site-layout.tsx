@@ -68,7 +68,7 @@ export function SiteFooter() {
             실제와 다를 수 있습니다.
           </p>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <img
             src={img("footer-logo.png")}
             alt="반도건설"
