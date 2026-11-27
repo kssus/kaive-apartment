@@ -86,16 +86,6 @@ export function UnitPlanSection({ standalone = false }: { standalone?: boolean }
           </div>
 
           <article key={unit.id} className="unit-tit" aria-label={`${label} 주택형`}>
-            <div className="unit-download" data-reveal="up">
-              {unit.id === "93B" ? (
-                <span className="unit-download__unavailable">마감재 리스트 미제공</span>
-              ) : (
-                <a href={`${import.meta.env.BASE_URL}unit-materials/${unit.id}.pdf`} target="_blank" rel="noopener noreferrer" aria-label={`${label} 마감재 리스트, 새 창`}>
-                  <span>마감재 리스트</span>
-                  <span className="unit-download__icon" aria-hidden="true">↓</span>
-                </a>
-              )}
-            </div>
             <h2 data-reveal="up" data-reveal-once><span>{unit.id.slice(0, 2)}</span><small>㎡</small><span>{unit.id.slice(2)}</span></h2>
             <div className={`unit-info unit_${type}_bg`}>
               {unit.blocks.map((block) => {

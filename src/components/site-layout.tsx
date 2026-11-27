@@ -95,7 +95,14 @@ export function PageHero({
   desc: string;
 }) {
   return (
-    <section className="bg-primary text-primary-foreground">
+    <section className="relative isolate overflow-hidden bg-primary text-primary-foreground">
+      <img
+        src={img("sub_vis_about.jpg")}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 -z-10 bg-primary/50" />
       <div className="mx-auto max-w-6xl px-6 py-16">
         <p className="text-xs tracking-[0.3em] text-gold">{eyebrow}</p>
         <h1 className="mt-3 font-serif text-4xl font-bold">{title}</h1>
