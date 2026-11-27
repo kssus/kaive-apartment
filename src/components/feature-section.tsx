@@ -30,6 +30,20 @@ const features = [
 ];
 
 export function FeatureSection() {
+  return <FeatureCarousel id="Feature" ariaLabel="입지 특장점" label="FEATURE" slides={features} />;
+}
+
+export function FeatureCarousel({
+  id,
+  ariaLabel,
+  label,
+  slides,
+}: {
+  id: string;
+  ariaLabel: string;
+  label: string;
+  slides: typeof features;
+}) {
   const [{ index, wraps }, setSlide] = useState({ index: 0, wraps: false });
   const [playing, setPlaying] = useState(
     () => typeof window === "undefined" || !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -41,8 +55,8 @@ export function FeatureSection() {
     setSlide(({ index }) => {
       const next = index + direction;
       return {
-        index: (next + features.length) % features.length,
-        wraps: next < 0 || next >= features.length,
+        index: (next + slides.length) % slides.length,
+        wraps: next < 0 || next >= slides.length,
       };
     });
   }
@@ -58,9 +72,9 @@ export function FeatureSection() {
 
   return (
     <section
-      id="Feature"
+      id={id}
       className="feature-carousel"
-      aria-label="입지 특장점"
+      aria-label={ariaLabel}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onFocus={(event) => {
@@ -93,14 +107,14 @@ export function FeatureSection() {
           }
         }}
       >
-        {features.map((feature, slideIndex) => (
+        {slides.map((feature, slideIndex) => (
           <article className="feature-carousel__slide" key={feature.image} aria-hidden={slideIndex !== index}>
             <div className="feature-carousel__image">
               <img src={img(feature.image)} alt="" loading="lazy" />
             </div>
             <div className="feature-carousel__content">
               <p className="feature-carousel__label">
-                FEATURE <strong>{String(slideIndex + 1).padStart(2, "0")}</strong>
+                {label} <strong>{String(slideIndex + 1).padStart(2, "0")}</strong>
               </p>
               <p className="feature-carousel__lead">{feature.lead}</p>
               <h2 className="feature-carousel__headline">
@@ -119,7 +133,7 @@ export function FeatureSection() {
         <span className="feature-carousel__count" aria-live={playing && !hovered ? "off" : "polite"}>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <span className="feature-carousel__divider">/</span>
-          {String(features.length).padStart(2, "0")}
+          {String(slides.length).padStart(2, "0")}
         </span>
         <button type="button" aria-label="다음 슬라이드" onClick={() => moveSlide(1)}>
           <span className="feature-carousel__arrow" aria-hidden="true" />

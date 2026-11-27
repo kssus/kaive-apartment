@@ -99,7 +99,7 @@ export function UnitPlanSection({ standalone = false }: { standalone?: boolean }
                     <div>
                       <a href={keymap} target="_blank" rel="noopener noreferrer" aria-label={`${block.name} 위치도 크게 보기, 새 창`}>
                         <span className={`${block.name.toLowerCase()}_clr`}>{block.name}</span>
-                        <img src={keymap} alt={`${label} ${block.name} 위치도`} width="266" height="112" />
+                        <img src={keymap} alt={`${label} ${block.name} 위치도`} width="800" height="337" />
                       </a>
                       <dl aria-label={`${block.name} 면적 정보`}>
                         <dt>전용면적</dt><dd>{unit.ex}<small>㎡</small></dd>
@@ -133,8 +133,8 @@ export function UnitPlanSection({ standalone = false }: { standalone?: boolean }
               <ul>
                 <li>상기 기재된 면적 및 세대수는 향후 인·허가 과정에서 일부 변경될 수 있습니다.</li>
                 <li>평면도는 고객의 이해를 돕기 위한 이미지입니다. 가구, 벽체, 바닥, 마감재의 재질과 색상 및 일부 옵션은 실제 시공 시 변경될 수 있으니 견본주택에서 확인하시기 바랍니다.</li>
-                <li>빨래건조대 일부 봉이 하향식 피난구의 문에 닿을 수 있으니 사용 시 유의하시기 바랍니다.</li>
-                <li>AC3BL과 AC4BL의 전용면적과 평면 구조는 동일합니다. 블록별 공급면적, 계약면적 및 대지지분은 청약·계약 전에 확인하시기 바랍니다.</li>
+                <li>빨래건조대 일부 봉이 하향식 피난구의 문에 닿을 수 있으니 사용 시 주의하시기 바랍니다. 이를 이유로 이의를 제기할 수 없습니다.</li>
+                <li>AC3BL과 AC4BL의 전용면적과 평면 구조는 동일합니다. 공용면적 산정에 따라 공급면적, 계약면적 및 대지지분이 달라질 수 있으니 청약·계약 전에 반드시 확인하시기 바랍니다. 이를 이유로 이의를 제기할 수 없습니다.</li>
               </ul>
             </div>
           </article>

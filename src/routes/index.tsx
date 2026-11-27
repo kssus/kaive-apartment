@@ -1,6 +1,7 @@
 import { rootRoute } from "./root";
-import { createRoute, Link } from "@tanstack/react-router";
+import { createRoute } from "@tanstack/react-router";
 import { FeatureSection } from "../components/feature-section";
+import { HomeLocationSection } from "../components/home-location-section";
 import { img, HERO_VIDEO } from "../lib/assets";
 
 export const Route = createRoute({
@@ -59,23 +60,7 @@ function Index() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-20 text-center">
-        <h2 className="font-serif text-3xl font-bold text-primary">
-          서울은 빠르게, 학교와 공원이 바로 앞<br />
-          계양신도시 주거의 최중심
-        </h2>
-        <img
-          src={img("location-map-new.png")}
-          alt="박촌역과 계양신도시 광역 교통망 지도"
-          className="mx-auto mt-10 w-full max-w-4xl"
-        />
-        <Link
-          to="/premium"
-          className="mt-8 inline-block rounded border border-primary px-5 py-3 text-primary"
-        >
-          입지환경 자세히 보기
-        </Link>
-      </section>
+      <HomeLocationSection />
 
       <FeatureSection />
     </>
