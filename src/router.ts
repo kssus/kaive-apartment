@@ -1,4 +1,4 @@
-import { createRouter } from "@tanstack/react-router";
+import { createHashHistory, createRouter } from "@tanstack/react-router";
 import { rootRoute } from "./routes/root";
 import { Route as indexRoute } from "./routes/index";
 import { Route as aboutRoute } from "./routes/about";
@@ -24,7 +24,11 @@ export const routeTree = rootRoute.addChildren([
   contactRoute,
 ]);
 
-export const router = createRouter({ routeTree, scrollRestoration: true });
+export const router = createRouter({
+  routeTree,
+  history: import.meta.env.MODE === "github-pages" ? createHashHistory() : undefined,
+  scrollRestoration: true,
+});
 
 declare module "@tanstack/react-router" {
   interface Register {
