@@ -83,22 +83,23 @@ function HomePopup() {
       ref={dialog}
       open={typeof window === "undefined"}
       aria-label="분양 및 모델하우스 방문 이벤트 안내"
-      className="home-popup fixed inset-0 m-auto w-fit max-w-[calc(100vw-2rem)] overflow-visible bg-transparent p-0"
+      className="home-popup"
     >
       <img
         src={img("pop-up.png")}
         width={356}
         height={600}
         alt="잔여 세대 아파트 및 상업시설 선착순 분양. 모델하우스 내방 고객 상품 증정 이벤트: 고급 와인, 신세계상품권, 생활용품."
-        className="block h-auto max-h-[calc(100dvh-5rem)] w-auto max-w-full object-contain"
+        className="home-popup__image"
       />
-      <form method="dialog" className="flex justify-end bg-white">
+      <form method="dialog" className="home-popup__footer">
         <button
           type="submit"
           autoFocus
-          className="min-h-11 px-5 text-sm font-semibold text-black hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2"
+          aria-label="팝업 닫기"
+          className="home-popup__close"
         >
-          닫기
+          POP UP <span aria-hidden="true">×</span>
         </button>
       </form>
     </dialog>
