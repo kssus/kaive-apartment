@@ -1,6 +1,7 @@
 import { rootRoute } from "./root";
 import { useState } from "react";
 import { createRoute } from "@tanstack/react-router";
+import { pageMetadata } from "../lib/seo";
 import {
   BlockSelector,
   ProjectContent,
@@ -11,12 +12,10 @@ import {
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/design",
-  head: () => ({
-    meta: [
-      { title: "단지설계 | 카이브 유보라" },
-      { name: "description", content: "카이브 유보라 AC3BL·AC4BL의 단지배치도와 남향 위주 배치, 조경 설계를 확인하세요." },
-    ],
-  }),
+  head: () => pageMetadata(
+    "카이브 유보라 단지설계 | 단지배치도·조경",
+    "계양신도시 카이브 유보라 AC3BL·AC4BL 단지배치도에서 남향 위주 세대 배치와 조경 설계를 확인하세요.",
+  ),
   component: DesignPage,
 });
 

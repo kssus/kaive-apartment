@@ -5,14 +5,18 @@ import {
   Outlet,
 } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "../components/site-layout";
-import { canonicalUrl } from "../lib/seo";
+import { canonicalUrl, pageImageUrl } from "../lib/seo";
 
 export const rootRoute = createRootRoute({
   head: ({ matches }) => {
-    const url = canonicalUrl(matches.at(-1)?.fullPath ?? "/");
+    const path = matches.at(-1)?.fullPath ?? "/";
+    const url = canonicalUrl(path);
+    const image = pageImageUrl(path);
+    const meta = [{ property: "og:url", content: url }];
+    if (image) meta.push({ property: "og:image", content: image });
     return {
       links: [{ rel: "canonical", href: url }],
-      meta: [{ property: "og:url", content: url }],
+      meta,
     };
   },
   component: SiteLayout,

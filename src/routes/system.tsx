@@ -1,16 +1,15 @@
 import { rootRoute } from "./root";
 import { createRoute } from "@tanstack/react-router";
+import { pageMetadata } from "../lib/seo";
 import { ProjectContent, ZoomImage } from "../components/project-content";
 
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/system",
-  head: () => ({
-    meta: [
-      { title: "시스템 | 카이브 유보라" },
-      { name: "description", content: "카이브 유보라의 홈네트워크와 IoT 등 스마트홈 시스템을 확인하세요." },
-    ],
-  }),
+  head: () => pageMetadata(
+    "카이브 유보라 스마트홈 | 홈네트워크·IoT",
+    "계양신도시 카이브 유보라의 홈네트워크와 IoT 서비스 등 세대 내 스마트홈 시스템을 확인하세요.",
+  ),
   component: SystemPage,
 });
 

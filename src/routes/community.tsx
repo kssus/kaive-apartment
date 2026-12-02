@@ -1,6 +1,7 @@
 import { rootRoute } from "./root";
 import { useState } from "react";
 import { createRoute } from "@tanstack/react-router";
+import { pageMetadata } from "../lib/seo";
 import {
   BlockSelector,
   ProjectContent,
@@ -12,12 +13,10 @@ import { img } from "../lib/assets";
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/community",
-  head: () => ({
-    meta: [
-      { title: "커뮤니티 | 카이브 유보라" },
-      { name: "description", content: "카이브 유보라 AC3BL·AC4BL의 입주민 커뮤니티 시설과 아넥스 클럽 배치도를 확인하세요." },
-    ],
-  }),
+  head: () => pageMetadata(
+    "카이브 유보라 커뮤니티 | 아넥스 클럽",
+    "계양신도시 카이브 유보라 AC3BL·AC4BL의 입주민 커뮤니티 시설과 지하 1층 아넥스 클럽 배치도를 확인하세요.",
+  ),
   component: CommunityPage,
 });
 
