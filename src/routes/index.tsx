@@ -55,10 +55,10 @@ function Index() {
           <h1 className="mt-4 font-serif text-4xl font-bold leading-tight md:text-6xl">
             서울 바로 앞, 학교 · 공원 모두 품은
             <br />
-            계양신도시 주거의 중심축
+            계양신도시 카이브 유보라
           </h1>
           <p className="mt-6 inline-flex w-fit items-center gap-2 rounded bg-gold px-4 py-2 font-semibold text-accent-foreground">
-            견본주택 OPEN · 상담중
+            견본주택 OPEN 상담 중
           </p>
         </div>
       </section>
