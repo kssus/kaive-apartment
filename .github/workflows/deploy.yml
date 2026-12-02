@@ -33,6 +33,12 @@ jobs:
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
         run: npm run build -- --mode github-pages --base "$PAGES_BASE_PATH/"
+      # HTML cached before the custom-domain migration still requests these URLs.
+      - name: Build assets for the previous Pages path
+        if: steps.pages.outputs.base_path == ''
+        run: |
+          npm exec -- vite build --mode github-pages --base /kaive-ubora/ --outDir dist/kaive-ubora
+          rm dist/kaive-ubora/index.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
