@@ -3,17 +3,17 @@
 }
 
 .home-popup {
-  --popup-footer-height: 36px;
+  --popup-footer-height: 28.8px;
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(
+  width: calc(0.8 * min(
     380px,
     calc(100% - 2rem),
-    calc((100dvh - 2rem - 15px - var(--popup-footer-height)) * 0.59 + 30px)
-  );
+    calc((100dvh - 2rem - 51px) * 0.59 + 30px)
+  ));
   max-height: calc(100dvh - 2rem);
-  padding: 15px 15px 0;
+  padding: 12px 12px 0;
   overflow: hidden;
   border-radius: 3%;
   background: #29303a;

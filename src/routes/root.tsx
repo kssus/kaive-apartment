@@ -4,7 +4,7 @@ import {
   Link,
   Outlet,
 } from "@tanstack/react-router";
-import { SiteFooter, SiteHeader } from "../components/site-layout";
+import { MobileInquiry, SiteFooter, SiteHeader } from "../components/site-layout";
 import { canonicalUrl, pageImageUrl } from "../lib/seo";
 
 export const rootRoute = createRootRoute({
@@ -38,6 +38,7 @@ function SiteLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <MobileInquiry />
     </>
   );
 }

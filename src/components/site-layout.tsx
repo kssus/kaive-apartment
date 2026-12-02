@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import { img, TEL_HREF, TEL_LABEL } from "../lib/assets";
+import "./site-layout.css";
 
 const phoneClassName =
   "font-['Bahnschrift',sans-serif] text-[24px] text-[#1f2021]";
@@ -17,24 +19,68 @@ const nav = [
 ] as const;
 
 export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const mobileLayout = window.matchMedia("(max-width: 768px)");
+    const closeMenu = () => setMenuOpen(false);
+    const closeOutside = (event: MouseEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) {
+        closeMenu();
+      }
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenu();
+        toggle.current?.focus();
+      }
+    };
+
+    mobileLayout.addEventListener("change", closeMenu);
+    document.addEventListener("click", closeOutside);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      mobileLayout.removeEventListener("change", closeMenu);
+      document.removeEventListener("click", closeOutside);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [menuOpen]);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
+    <header ref={header} className="site-header sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-3">
-        <Link to="/" aria-label="카이브 유보라 홈">
+        <Link to="/" aria-label="카이브 유보라 홈" onClick={() => setMenuOpen(false)}>
           <img
             src={img("logo-b.png")}
             alt="KAIVE UBORA 카이브 유보라"
             className="h-8 w-auto"
           />
         </Link>
+        <button
+          ref={toggle}
+          type="button"
+          className="site-menu-toggle"
+          aria-label="메뉴"
+          aria-expanded={menuOpen}
+          aria-controls="site-navigation"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span aria-hidden="true" />
+        </button>
         <nav
+          id="site-navigation"
           aria-label="주 메뉴"
-          className="flex flex-wrap items-center gap-5 text-sm"
+          className="site-navigation flex flex-wrap items-center gap-5 text-sm"
         >
           {nav.map((item) => (
             <Link
               key={item.to}
               to={item.to}
+              onClick={() => setMenuOpen(false)}
               className="text-muted-foreground hover:text-primary"
               activeProps={{ className: "font-semibold text-primary" }}
             >
@@ -43,7 +89,7 @@ export function SiteHeader() {
           ))}
           <a
             href={TEL_HREF}
-            className={`${phoneClassName} inline-flex items-center gap-1.5 font-semibold`}
+            className={`site-header-phone ${phoneClassName} inline-flex items-center gap-1.5 font-semibold`}
           >
             <span className="text-[20px]">문의</span> {TEL_LABEL}
           </a>
@@ -88,6 +134,14 @@ export function SiteFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+export function MobileInquiry() {
+  return (
+    <a className="site-mobile-inquiry" href={TEL_HREF}>
+      분양문의 <span>{TEL_LABEL}</span>
+    </a>
   );
 }
 
