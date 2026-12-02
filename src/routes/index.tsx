@@ -75,7 +75,10 @@ function HomePopup() {
 
   useLayoutEffect(() => {
     const popup = dialog.current;
-    if (popup && !popup.open) popup.showModal();
+    if (popup && !popup.open) {
+      popup.showModal();
+      popup.focus();
+    }
   }, []);
 
   return (
@@ -95,7 +98,6 @@ function HomePopup() {
       <form method="dialog" className="home-popup__footer">
         <button
           type="submit"
-          autoFocus
           aria-label="팝업 닫기"
           className="home-popup__close"
         >

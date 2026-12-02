@@ -28,6 +28,10 @@
   border-radius: 6px;
 }
 
+.home-popup:focus {
+  outline: none;
+}
+
 .home-popup__footer {
   display: flex;
 }
