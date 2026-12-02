@@ -1,0 +1,13 @@
+:root:has(.home-popup[open]) {
+  overflow: hidden;
+}
+
+.home-popup::backdrop {
+  background: rgb(0 0 0 / 0.9);
+}
+
+/* Match the modal backdrop while the initial HTML is waiting for JavaScript. */
+.home-popup[open]:not(:modal) {
+  z-index: 100;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.9);
+}

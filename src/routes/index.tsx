@@ -1,8 +1,10 @@
 import { rootRoute } from "./root";
 import { createRoute } from "@tanstack/react-router";
+import { useLayoutEffect, useRef } from "react";
 import { FeatureSection } from "../components/feature-section";
 import { HomeLocationSection } from "../components/home-location-section";
 import { img, HERO_VIDEO } from "../lib/assets";
+import "./index.css";
 
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
@@ -34,6 +36,7 @@ export const Route = createRoute({
 function Index() {
   return (
     <>
+      <HomePopup />
       <section className="relative h-[80vh] min-h-[520px] overflow-hidden bg-primary text-primary-foreground">
         <video
           src={HERO_VIDEO}
@@ -64,5 +67,40 @@ function Index() {
 
       <FeatureSection />
     </>
+  );
+}
+
+function HomePopup() {
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useLayoutEffect(() => {
+    const popup = dialog.current;
+    if (popup && !popup.open) popup.showModal();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      open={typeof window === "undefined"}
+      aria-label="분양 및 모델하우스 방문 이벤트 안내"
+      className="home-popup fixed inset-0 m-auto w-fit max-w-[calc(100vw-2rem)] overflow-visible bg-transparent p-0"
+    >
+      <img
+        src={img("pop-up.png")}
+        width={356}
+        height={600}
+        alt="잔여 세대 아파트 및 상업시설 선착순 분양. 모델하우스 내방 고객 상품 증정 이벤트: 고급 와인, 신세계상품권, 생활용품."
+        className="block h-auto max-h-[calc(100dvh-5rem)] w-auto max-w-full object-contain"
+      />
+      <form method="dialog" className="flex justify-end bg-white">
+        <button
+          type="submit"
+          autoFocus
+          className="min-h-11 px-5 text-sm font-semibold text-black hover:bg-neutral-100 focus-visible:outline-2 focus-visible:-outline-offset-2"
+        >
+          닫기
+        </button>
+      </form>
+    </dialog>
   );
 }
