@@ -3,7 +3,7 @@
 }
 
 .home-popup {
-  --popup-footer-height: 24px;
+  --popup-footer-height: 36px;
   position: fixed;
   inset: 0;
   margin: auto;
