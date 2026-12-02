@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { img, TEL } from "../lib/assets";
+import { img, TEL_HREF, TEL_LABEL } from "../lib/assets";
 
 const phoneClassName =
   "font-['Bahnschrift',sans-serif] text-[24px] text-[#1f2021]";
@@ -42,10 +42,10 @@ export function SiteHeader() {
             </Link>
           ))}
           <a
-            href={`tel:${TEL.replace(/-/g, "")}`}
+            href={TEL_HREF}
             className={`${phoneClassName} inline-flex items-center gap-1.5 font-semibold`}
           >
-            <span className="text-[20px]">문의</span> {TEL}
+            <span className="text-[20px]">문의</span> {TEL_LABEL}
           </a>
         </nav>
       </div>
@@ -75,10 +75,10 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a
-            href={`tel:${TEL.replaceAll("-", "")}`}
+            href={TEL_HREF}
             className="whitespace-nowrap font-['Bahnschrift',sans-serif] text-[24px]"
           >
-            분양문의 {TEL}
+            분양문의 {TEL_LABEL}
           </a>
           <img
             src={img("footer-sikong.png")}

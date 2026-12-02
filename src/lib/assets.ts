@@ -11,4 +11,6 @@ export function img(name: string): string {
 }
 
 export const HERO_VIDEO = "https://logosimg.cafe24.com/gybando/kaive_mov02.mp4";
-export const TEL = "9505-6242";
+const TEL = "010-3553-5270";
+export const TEL_LABEL = TEL.replace(/^010-/, "");
+export const TEL_HREF = `tel:${TEL.replaceAll("-", "")}`;

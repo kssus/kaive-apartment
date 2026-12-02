@@ -1,5 +1,5 @@
 import { rootRoute } from "./root";
-import { TEL } from "../lib/assets";
+import { TEL_HREF, TEL_LABEL } from "../lib/assets";
 import { createRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { PageHero } from "../components/site-layout";
@@ -55,11 +55,8 @@ function Page() {
       <section className="mx-auto max-w-xl px-6 py-16">
         <p className="mb-6">
           실제 분양 상담은{" "}
-          <a
-            href={`tel:${TEL.replaceAll("-", "")}`}
-            className="font-semibold underline"
-          >
-            {TEL}
+          <a href={TEL_HREF} className="font-semibold underline">
+            {TEL_LABEL}
           </a>
           로 문의해 주세요. 아래 양식은 입력 확인용이며 개인정보를 전송하거나
           저장하지 않습니다.
