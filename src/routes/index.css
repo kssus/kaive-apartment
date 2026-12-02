@@ -3,14 +3,19 @@
 }
 
 .home-popup {
+  --popup-footer-height: 24px;
   position: fixed;
   inset: 0;
   margin: auto;
-  width: min(380px, calc(100% - 2rem), calc((100dvh - 2rem - 85px) * 0.59 + 30px));
+  width: min(
+    380px,
+    calc(100% - 2rem),
+    calc((100dvh - 2rem - 15px - var(--popup-footer-height)) * 0.59 + 30px)
+  );
   max-height: calc(100dvh - 2rem);
   padding: 15px 15px 0;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 3%;
   background: #29303a;
   color: #fff;
 }
@@ -25,25 +30,25 @@
 
 .home-popup__footer {
   display: flex;
-  min-height: 70px;
-  align-items: center;
-  justify-content: center;
 }
 
 .home-popup__close {
   display: inline-flex;
-  min-height: 44px;
+  width: 100%;
+  min-height: var(--popup-footer-height);
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
   padding: 0 0.75rem;
   border-radius: 6px;
   cursor: pointer;
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1;
+  font-weight: 600;
 }
 
 .home-popup__close span {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 
