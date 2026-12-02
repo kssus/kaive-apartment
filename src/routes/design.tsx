@@ -11,7 +11,12 @@ import {
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/design",
-  head: () => ({ meta: [{ title: "단지설계 | 카이브 유보라" }] }),
+  head: () => ({
+    meta: [
+      { title: "단지설계 | 카이브 유보라" },
+      { name: "description", content: "카이브 유보라 AC3BL·AC4BL의 단지배치도와 남향 위주 배치, 조경 설계를 확인하세요." },
+    ],
+  }),
   component: DesignPage,
 });
 

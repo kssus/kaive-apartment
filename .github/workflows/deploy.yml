@@ -32,6 +32,7 @@ jobs:
       - name: Build for GitHub Pages
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NAVER_SITE_VERIFICATION: ${{ vars.NAVER_SITE_VERIFICATION }}
         run: npm run build -- --mode github-pages --base "$PAGES_BASE_PATH/"
       # HTML cached before the custom-domain migration still requests these URLs.
       - name: Build assets for the previous Pages path

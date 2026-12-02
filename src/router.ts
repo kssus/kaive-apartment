@@ -1,4 +1,4 @@
-import { createHashHistory, createRouter } from "@tanstack/react-router";
+import { createRouter, type RouterHistory } from "@tanstack/react-router";
 import { rootRoute } from "./routes/root";
 import { Route as indexRoute } from "./routes/index";
 import { Route as aboutRoute } from "./routes/about";
@@ -11,7 +11,7 @@ import { Route as brandRoute } from "./routes/brand";
 import { Route as comercialFacilityRoute } from "./routes/comercial-facility";
 import { Route as contactRoute } from "./routes/contact";
 
-export const routeTree = rootRoute.addChildren([
+const pages = [
   indexRoute,
   aboutRoute,
   locationRoute,
@@ -22,16 +22,26 @@ export const routeTree = rootRoute.addChildren([
   brandRoute,
   comercialFacilityRoute,
   contactRoute,
-]);
+] as const;
 
-export const router = createRouter({
-  routeTree,
-  history: import.meta.env.MODE === "github-pages" ? createHashHistory() : undefined,
-  scrollRestoration: true,
+export const routeTree = rootRoute.addChildren(pages);
+export const pagePaths = pages.map(({ options }) => {
+  if (!("path" in options)) throw new Error("Every page needs a route path");
+  return options.path;
 });
+
+export function createSiteRouter(history?: RouterHistory) {
+  return createRouter({
+    routeTree,
+    history,
+    basepath: import.meta.env.BASE_URL,
+    trailingSlash: "always",
+    scrollRestoration: true,
+  });
+}
 
 declare module "@tanstack/react-router" {
   interface Register {
-    router: typeof router;
+    router: ReturnType<typeof createSiteRouter>;
   }
 }

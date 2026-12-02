@@ -5,7 +5,12 @@ import { ProjectContent, ZoomImage } from "../components/project-content";
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/system",
-  head: () => ({ meta: [{ title: "시스템 | 카이브 유보라" }] }),
+  head: () => ({
+    meta: [
+      { title: "시스템 | 카이브 유보라" },
+      { name: "description", content: "카이브 유보라의 홈네트워크와 IoT 등 스마트홈 시스템을 확인하세요." },
+    ],
+  }),
   component: SystemPage,
 });
 

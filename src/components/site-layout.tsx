@@ -5,15 +5,15 @@ const phoneClassName =
   "font-['Bahnschrift',sans-serif] text-[24px] text-[#1f2021]";
 
 const nav = [
-  { to: "/about", label: "사업개요" },
-  { to: "/location", label: "입지환경" },
-  { to: "/design", label: "단지설계" },
-  { to: "/community", label: "커뮤니티" },
-  { to: "/system", label: "시스템" },
-  { to: "/units", label: "평면안내" },
-  { to: "/brand", label: "브랜드" },
-  { to: "/comercial-facility", label: "상업시설" },
-  { to: "/contact", label: "관심고객등록" },
+  { to: "/about/", label: "사업개요" },
+  { to: "/location/", label: "입지환경" },
+  { to: "/design/", label: "단지설계" },
+  { to: "/community/", label: "커뮤니티" },
+  { to: "/system/", label: "시스템" },
+  { to: "/units/", label: "평면안내" },
+  { to: "/brand/", label: "브랜드" },
+  { to: "/comercial-facility/", label: "상업시설" },
+  { to: "/contact/", label: "관심고객등록" },
 ] as const;
 
 export function SiteHeader() {

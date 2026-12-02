@@ -12,7 +12,12 @@ import { img } from "../lib/assets";
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/community",
-  head: () => ({ meta: [{ title: "커뮤니티 | 카이브 유보라" }] }),
+  head: () => ({
+    meta: [
+      { title: "커뮤니티 | 카이브 유보라" },
+      { name: "description", content: "카이브 유보라 AC3BL·AC4BL의 입주민 커뮤니티 시설과 아넥스 클럽 배치도를 확인하세요." },
+    ],
+  }),
   component: CommunityPage,
 });
 

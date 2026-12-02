@@ -11,7 +11,12 @@ import { img } from "../lib/assets";
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/about",
-  head: () => ({ meta: [{ title: "사업개요 | 카이브 유보라" }] }),
+  head: () => ({
+    meta: [
+      { title: "사업개요 | 카이브 유보라" },
+      { name: "description", content: "인천 계양신도시 카이브 유보라 AC3BL·AC4BL의 위치, 공급 세대수와 주택형을 확인하세요." },
+    ],
+  }),
   component: AboutPage,
 });
 

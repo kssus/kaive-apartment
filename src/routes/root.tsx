@@ -5,18 +5,16 @@ import {
   Outlet,
 } from "@tanstack/react-router";
 import { SiteFooter, SiteHeader } from "../components/site-layout";
+import { canonicalUrl } from "../lib/seo";
 
 export const rootRoute = createRootRoute({
-  head: () => ({
-    meta: [
-      { title: "계양신도시 카이브 유보라" },
-      {
-        name: "description",
-        content:
-          "계양신도시 카이브 유보라의 사업개요, 단지설계, 평면 및 견본주택 안내",
-      },
-    ],
-  }),
+  head: ({ matches }) => {
+    const url = canonicalUrl(matches.at(-1)?.fullPath ?? "/");
+    return {
+      links: [{ rel: "canonical", href: url }],
+      meta: [{ property: "og:url", content: url }],
+    };
+  },
   component: SiteLayout,
   notFoundComponent: NotFound,
 });
