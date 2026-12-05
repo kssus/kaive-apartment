@@ -4,32 +4,19 @@ import { useLayoutEffect, useRef } from "react";
 import { FeatureSection } from "../components/feature-section";
 import { HomeLocationSection } from "../components/home-location-section";
 import { img, HERO_VIDEO } from "../lib/assets";
+import { pageMetadata } from "../lib/seo";
 import "./index.css";
 
 export const Route = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  head: () => ({
-    meta: [
-      { title: "계양신도시 카이브 유보라 | 공식 홈페이지" },
-      {
-        name: "description",
-        content:
-          "서울 단 3정거장, 학교·공원 모두 품은 계양신도시 주거의 중심축 카이브 유보라 공식 홈페이지입니다.",
-      },
-      {
-        property: "og:title",
-        content: "계양신도시 카이브 유보라 | 공식 홈페이지",
-      },
-      {
-        property: "og:description",
-        content:
-          "서울 단 3정거장, 학교·공원 모두 품은 계양신도시 주거의 중심축 카이브 유보라 공식 홈페이지입니다.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const { meta } = pageMetadata(
+      "계양신도시 카이브 유보라",
+      "인천 계양구 동양동 계양신도시 카이브 유보라 AC3BL·AC4BL 분양 안내. 사업개요, 입지환경, 단지설계, 평면 및 관심고객등록을 확인하세요.",
+    );
+    return { meta: [...meta, { name: "twitter:card", content: "summary_large_image" }] };
+  },
   component: Index,
 });
 
